@@ -1,0 +1,19 @@
+{
+  "name": "maimoon-dental-care",
+  "version": "1.0.0",
+  "description": "One-page local dental clinic website with AI booking agent and simulated email dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "body-parser": "^1.20.2",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "nodemailer": "^9.0.3"
+  },
+  "author": "Antigravity AI",
+  "license": "ISC"
+}

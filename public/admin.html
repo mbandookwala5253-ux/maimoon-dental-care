@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Dashboard | Maimoon Dental Care Admin</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #f0fdfa;
+            --secondary: #0d9488;
+            --slate-50: #f9fafb;
+            --slate-100: #f3f4f6;
+            --slate-200: #e5e7eb;
+            --slate-700: #374151;
+            --slate-800: #1f2937;
+            --slate-900: #111827;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--slate-800);
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--slate-900);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .header-logo i {
+            color: #2dd4bf;
+            font-size: 1.8rem;
+        }
+
+        .header-logo h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .header-tag {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--slate-200);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem;
+            background-color: white;
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: var(--slate-900);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-title i {
+            color: var(--primary);
+        }
+
+        .clear-btn {
+            background-color: transparent;
+            border: 1px solid var(--slate-200);
+            color: var(--slate-700);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .clear-btn:hover {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Appointments Table Style */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--slate-50);
+            color: var(--slate-700);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--slate-200);
+            color: var(--slate-800);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .source-tag {
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .source-tag.form {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .source-tag.chat {
+            background-color: #f0fdfa;
+            color: #0d9488;
+        }
+
+        .booking-id {
+            font-family: monospace;
+            font-weight: bold;
+            color: var(--slate-800);
+        }
+
+        .empty-state {
+            padding: 3rem;
+            text-align: center;
+            color: var(--slate-700);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            color: var(--slate-200);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Email Logs Styles */
+        .email-list {
+            max-height: 700px;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .email-item {
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            background-color: #fff;
+            transition: box-shadow 0.2s;
+        }
+
+        .email-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .email-item-header {
+            padding: 0.8rem 1rem;
+            background-color: var(--slate-50);
+            border-bottom: 1px solid var(--slate-200);
+            font-size: 0.85rem;
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .email-tag {
+            display: inline-block;
+            align-self: start;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+            width: fit-content;
+        }
+
+        .email-tag.owner {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+
+        .email-tag.customer {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        .email-subject {
+            font-weight: 600;
+            color: var(--slate-900);
+            font-size: 0.95rem;
+        }
+
+        .email-meta-line {
+            color: var(--slate-700);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .email-body-preview {
+            padding: 1.5rem;
+            background-color: #fafbfc;
+            border-bottom: 1px dotted var(--slate-200);
+        }
+
+        .email-iframe-wrapper {
+            background-color: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 6px;
+            padding: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.4; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="header-logo">
+            <i class="fa-solid fa-tooth"></i>
+            <h1>Maimoon Dental Care</h1>
+        </a>
+        <div class="header-tag">
+            <div class="live-dot"></div>
+            <span>Staff Booking & Mail Simulator Dashboard</span>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Appointments Section -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-calendar-days"></i> Registered Bookings
+                    </h2>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fa-solid fa-trash-can"></i> Clear All Data
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table id="appointmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Patient Name</th>
+                                <th>Contact Details</th>
+                                <th>Requested Service</th>
+                                <th>Appointment Slot</th>
+                                <th>Channel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fa-solid fa-spinner fa-spin"></i> Loading appointments...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Emails Section -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-envelope-open-text"></i> Simulated Mail Deliveries
+                    </h2>
+                    <span class="live-indicator">
+                        <span class="live-dot"></span> Live Log
+                    </span>
+                </div>
+                <div class="email-list" id="emailList">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <p>No simulated emails triggered yet.<br>Create a booking via the website form or chat widget to see logs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

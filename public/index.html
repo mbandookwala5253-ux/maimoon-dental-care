@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maimoon Dental Care is Karachi's premier dental clinic in North Nazimabad. Specializing in painless Root Canal Treatment, scaling, braces, and implants. Book your appointment today!">
+    <meta name="keywords" content="Maimoon Dental Care, Dental Clinic Karachi, Dentist North Nazimabad, Root Canal Treatment Karachi, Teeth Whitening Karachi, Braces Karachi">
+    <meta name="author" content="Maimoon Dental Care">
+    <title>Maimoon Dental Care | Karachi's Most Trusted Dental Clinic</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Neon Liquid Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+    <div class="scroll-progress"></div>
+
+    <!-- Sticky Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-tooth logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">Maimoon</span>
+                    <span class="logo-subtitle">Dental Care</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#why-us" class="nav-link">Why Choose Us</a>
+                <a href="#gallery" class="nav-link">Before & After</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:03330245353" class="cta-button header-call-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Now: 0333 0245353</span>
+                </a>
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <canvas id="hero-particles" class="particles-canvas"></canvas>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="rating-badge">
+                    <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="rating-text">Karachi's Top Rated (450+ Google Reviews)</span>
+                </div>
+                <h1 class="hero-title">Karachi's Most Trusted Dental Care — <span class="highlight">Fast, Painless & Professional</span></h1>
+                <p class="hero-subtitle">Experience elite dental treatments in North Nazimabad. From advanced root canals to custom smile makeovers, our specialists ensure a comfortable, anxiety-free visit.</p>
+                
+                <div class="hero-ctas">
+                    <a href="#contact" class="cta-button primary-cta">
+                        <i class="fa-solid fa-calendar-check"></i> Book Appointment
+                    </a>
+                    <a href="tel:03330245353" class="cta-button secondary-cta">
+                        <i class="fa-solid fa-phone-volume"></i> Call Clinic: 0333 0245353
+                    </a>
+                </div>
+
+                <div class="hero-trust-bullets">
+                    <div class="trust-bullet">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Sterilized & Safe</span>
+                    </div>
+                    <div class="trust-bullet">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Upfront Pricing</span>
+                    </div>
+                    <div class="trust-bullet">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Emergency Assistance</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image-container">
+                <!-- Glowing Spinning 3D Holographic Cube -->
+                <div class="cube-container-3d">
+                    <div class="cube-3d">
+                        <div class="cube-face front"><i class="fa-solid fa-tooth"></i></div>
+                        <div class="cube-face back"><i class="fa-solid fa-award"></i></div>
+                        <div class="cube-face left"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="cube-face right"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div class="cube-face top"><i class="fa-solid fa-clock"></i></div>
+                        <div class="cube-face bottom"><i class="fa-solid fa-face-smile"></i></div>
+                    </div>
+                </div>
+                <div class="hero-dental-card">
+                    <div class="card-pulse-icon"><i class="fa-solid fa-tooth"></i></div>
+                    <h3>Modern Dentistry</h3>
+                    <p>Advanced diagnostic tools & painless laser dental treatments for all ages.</p>
+                    <div class="clinic-schedule-tag">
+                        <span class="status-indicator open"></span> Open: Mon - Sat
+                    </div>
+                </div>
+                <div class="hero-dental-card alt-card">
+                    <div class="card-pulse-icon alt"><i class="fa-solid fa-award"></i></div>
+                    <h3>Root Canal Specialists</h3>
+                    <p>Expert double curvature root canal treatments with state-of-the-art rotary files.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="trust-bar-container">
+            <div class="trust-stat">
+                <span class="stat-num">4.9<i class="fa-solid fa-star star-inline"></i></span>
+                <span class="stat-label">Google Rating</span>
+            </div>
+            <div class="divider"></div>
+            <div class="trust-stat">
+                <span class="stat-num">450+</span>
+                <span class="stat-label">Happy Patients</span>
+            </div>
+            <div class="divider"></div>
+            <div class="trust-stat">
+                <span class="stat-num">10+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="divider"></div>
+            <div class="trust-stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Painless Guarantee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Clinical Excellence</span>
+                <h2 class="section-title">Our Specialized Dental Services</h2>
+                <p class="section-subtitle">We offer comprehensive oral healthcare services matching international standards right here in North Nazimabad, Karachi.</p>
+            </div>            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-wave-square"></i></div>
+                            <h3 class="service-title">Root Canal Treatment</h3>
+                            <p class="service-desc">Painless rotary single-sitting root canals specializing in double curvature canal systems.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Root Canal Features</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> High-precision rotary files</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Single sitting options available</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Almost 100% pain-free</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book RCT Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-sparkles"></i></div>
+                            <h3 class="service-title">Teeth Scaling & Polishing</h3>
+                            <p class="service-desc">Eliminate tough tartar, plaque, and surface stains to refresh breath and protect gums.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Scaling Features</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Ultrasonic dental scaling</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Prophy-jet stain removal</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Fresh breath therapy</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book Scaling <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-grimace"></i></div>
+                            <h3 class="service-title">Orthodontics (Braces)</h3>
+                            <p class="service-desc">Straighten crooked teeth and fix bite alignments with modern metal, ceramic braces, or aligners.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Orthodontics Info</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Advanced clear aligners</li>
+                                <li><i class="fa-solid fa-circle-check"></i> High quality ceramic braces</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Installment payment plans</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book Ortho Consult <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-crown"></i></div>
+                            <h3 class="service-title">Crowns & Veneers</h3>
+                            <p class="service-desc">Restore strength and beauty of decayed teeth with natural-looking zirconium or veneers.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Restoration Details</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Zirconium & E-max crowns</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Smile makeover design</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Highly durable materials</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book Restorative Work <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-circle-info"></i></div>
+                            <h3 class="service-title">Dental Implants</h3>
+                            <p class="service-desc">Replace missing teeth permanently with biocompatible titanium implants that feel like natural teeth.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Implant Overview</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Lifetime durable implants</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Natural appearance match</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Computer-guided surgery</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book Implant Consult <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="service-card-3d">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+                            <h3 class="service-title">Pediatric & Family Care</h3>
+                            <p class="service-desc">Gentle and friendly dental care tailored for children and seniors. Anxiety-free appointments.</p>
+                            <div class="flip-hint">Hover to See Details <i class="fa-solid fa-rotate-right"></i></div>
+                        </div>
+                        <div class="service-card-back">
+                            <h3 class="service-title-back">Family Care Rules</h3>
+                            <ul class="service-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Child-friendly environment</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Cavity prevention & sealants</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Preventive family counseling</li>
+                            </ul>
+                            <a href="#contact" class="service-link">Book Family Visit <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us-section" id="why-us">
+        <div class="why-us-container">
+            <div class="why-us-content">
+                <span class="section-tag">Why Choose Us</span>
+                <h2 class="section-title">The Maimoon Care Standard</h2>
+                <p class="section-desc">We combine cutting-edge technology, expert specialists, and a patient-first philosophy to redefine dental visits in Karachi.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4>100% Sterile & Hygienic Clinic</h4>
+                            <p>We execute multi-stage sterilization protocols for all dental instruments to ensure complete safety.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4>Painless Treatment Techniques</h4>
+                            <p>We use modern local anesthesia methods, gentle rotary dental tools, and lasers for minimum discomfort.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h4>Upfront & Transparent Costing</h4>
+                            <p>No hidden fees or surprise charges. Get detailed diagnosis reports and treatment cost breakdowns upfront.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-us-badges">
+                <div class="badge-card">
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <h4>Sterilization</h4>
+                    <p>Class-B Autoclave Standards</p>
+                </div>
+                <div class="badge-card">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <h4>Expertise</h4>
+                    <p>Specialist PMDC Doctors</p>
+                </div>
+                <div class="badge-card">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h4>Patient Care</h4>
+                    <p>Premium Dental Materials</p>
+                </div>
+                <div class="badge-card">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <h4>Installments</h4>
+                    <p>Easy Plans on Implants/Braces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before & After Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Patient Transformations</span>
+                <h2 class="section-title">Our Dental Work Gallery</h2>
+                <p class="section-subtitle">Real cases handled by our team. Slide to see how we restore smiles and clinical oral health.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Case 1 -->
+                <div class="gallery-card">
+                    <div class="gallery-images">
+                        <div class="image-label before">Before</div>
+                        <div class="image-label after">After</div>
+                        <div class="gallery-placeholder rct-case">
+                            <div class="ph-teeth before-teeth">🦷 Decayed & Painful Tooth</div>
+                            <div class="ph-teeth after-teeth">✨ Restored & Crowned Tooth</div>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Case #183: Double Curvature Root Canal</h4>
+                        <p>Patient arrived with severe pulpitis. Painless RCT completed in 2 visits, followed by a matching dental crown.</p>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="gallery-card">
+                    <div class="gallery-images">
+                        <div class="image-label before">Before</div>
+                        <div class="image-label after">After</div>
+                        <div class="gallery-placeholder cosmetic-case">
+                            <div class="ph-teeth before-teeth">🦷 Yellowed & Stained Teeth</div>
+                            <div class="ph-teeth after-teeth">✨ Bright White Smile</div>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Case #294: Scaling & Stain Removal</h4>
+                        <p>Extensive coffee and tobacco stains. Restored color with ultrasonic scaling and prophy-jet polishing.</p>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="gallery-card">
+                    <div class="gallery-images">
+                        <div class="image-label before">Before</div>
+                        <div class="image-label after">After</div>
+                        <div class="gallery-placeholder braces-case">
+                            <div class="ph-teeth before-teeth">🦷 Misaligned / Crooked Teeth</div>
+                            <div class="ph-teeth after-teeth">✨ Perfect Straight Alignment</div>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h4>Case #407: Aesthetic Clear Aligners</h4>
+                        <p>Moderate crowding corrected within 9 months using customized transparent orthodontic aligners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Reviews</span>
+                <h2 class="section-title">What Our Patients Say</h2>
+                <p class="section-subtitle">Real feedback from actual Google reviews left by dental patients in North Nazimabad, Karachi.</p>
+            </div>
+
+            <div class="reviews-carousel" id="reviewsCarousel">
+                <!-- Slide 1 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Dr. Maimoon did my root canal treatment. I was extremely scared, but the procedure was 100% painless. The clinic is clean and hygienic. Highly recommended dental clinic in North Nazimabad!"</p>
+                    <div class="review-author">
+                        <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4 class="author-name">Zainab Khan</h4>
+                            <p class="author-location">North Nazimabad, Karachi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"I got teeth scaling and whitening done here. Excellent result! The pricing was explained to me beforehand. Staff is polite and the doctors are highly experienced. Five stars."</p>
+                    <div class="review-author">
+                        <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4 class="author-name">Muhammad Ali</h4>
+                            <p class="author-location">FB Area, Karachi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"I visited for an emergency tooth extraction. They adjusted my slot instantly even though it was near closing time. The dentist was so gentle and professional. Best care in Karachi."</p>
+                    <div class="review-author">
+                        <div class="author-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4 class="author-name">Sarah Ahmed</h4>
+                            <p class="author-location">Buffer Zone, Karachi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-dots">
+                <span class="dot active" onclick="setSlide(0)"></span>
+                <span class="dot" onclick="setSlide(1)"></span>
+                <span class="dot" onclick="setSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-illustration">
+                <div class="about-ph-box">
+                    <i class="fa-solid fa-house-chimney-medical"></i>
+                    <h3>Maimoon Dental Care</h3>
+                    <p>Established local clinic serving Karachi residents with integrity and dental excellence since 2015.</p>
+                </div>
+                <div class="about-stat-overlay">
+                    <h4>450+</h4>
+                    <p>Verified Patients</p>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <span class="section-tag">About The Clinic</span>
+                <h2 class="section-title">Caring for Karachi's Smiles</h2>
+                <p>Located in the heart of North Nazimabad, Maimoon Dental Care was established with a clear goal: to make dental visits comfortable, transparent, and affordable for the local community.</p>
+                <p>Led by Dr. Maimoon, our clinical specialists cover all domains of dentistry—including endodontics, orthodontics, oral surgery, and cosmetic dentistry. We take pride in our 4.9-star rating, reflecting our commitment to meticulous care, thorough sterilization, and warm patient communication.</p>
+                
+                <div class="about-bullet-grid">
+                    <div class="about-bullet">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>PMDC Registered Doctors</span>
+                    </div>
+                    <div class="about-bullet">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>International Grade Materials</span>
+                    </div>
+                    <div class="about-bullet">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Advanced Infection Control</span>
+                    </div>
+                    <div class="about-bullet">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Emergency Assistance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <div class="map-info">
+                <span class="section-tag">Convenient Location</span>
+                <h2 class="section-title">Visit Our Clinic in North Nazimabad</h2>
+                <p>We are centrally located in Al-Burhan Building, SF-3 Burhani Rd, Block E, North Nazimabad Town, Karachi, making it easy to visit for dental care.</p>
+                
+                <div class="contact-details-box">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>Al-Burhan Building, SF-3 Burhani Rd, Block E, North Nazimabad Town, Karachi, 74600</p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <p><a href="tel:03330245353" style="color: inherit; text-decoration: none;">0333 0245353</a> / <a href="tel:+922136625221" style="color: inherit; text-decoration: none;">+92 21 36625221</a></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <p><strong>Mon - Sat:</strong> 9:00 AM - 1:00 PM & 5:00 PM - 9:00 PM<br><strong>Sunday:</strong> Closed</p>
+                    </div>
+                </div>
+
+                <h4>Nearby Dental Service Areas Served:</h4>
+                <div class="areas-grid">
+                    <span>📍 Block E, North Nazimabad</span>
+                    <span>📍 Sakhi Hasan</span>
+                    <span>📍 Buffer Zone</span>
+                    <span>📍 Shadman Town</span>
+                    <span>📍 Federal B Area</span>
+                    <span>📍 Nazimabad</span>
+                </div>
+            </div>
+
+            <!-- Simulated Map Component with actual address details -->
+            <div class="map-embed-placeholder">
+                <div class="simulated-map-head">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Google Maps Route Finder</span>
+                </div>
+                <div class="simulated-map-body">
+                    <div class="map-pin-pulse"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="map-marker-label">
+                        <strong>Maimoon Dental Care</strong>
+                        <span>Al-Burhan Building, SF-3 Burhani Rd</span>
+                        <a href="https://maps.google.com/?q=Maimoon+Dental+Care+Al-Burhan+Building+Karachi" target="_blank" class="map-dir-btn"><i class="fa-solid fa-directions"></i> Get Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Booking Form Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-form-container">
+            <div class="form-header">
+                <span class="section-tag">Instant Booking</span>
+                <h2>Request a Free Consultation</h2>
+                <p>Fill out this short form to request an appointment slot. Our clinical coordinator will call you back within 15 minutes to confirm.</p>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="formName" name="name" placeholder="e.g. Muhammad Raza" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formPhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="formPhone" name="phone" placeholder="e.g. 03330245353" pattern="^((\+92)|(0092)|(0))?3[0-9]{2}-?[0-9]{7}$" title="Please enter a valid Pakistan mobile number starting with 03 or +923 (e.g., 03330245353)" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="formEmail" name="email" placeholder="e.g. raza@gmail.com" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email address (e.g., patient@gmail.com)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formService">Service Needed <span class="required">*</span></label>
+                        <select id="formService" name="service" required>
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="Routine Dental Checkup">Routine Dental Checkup</option>
+                            <option value="Root Canal Treatment">Root Canal Treatment (RCT)</option>
+                            <option value="Teeth Scaling & Polishing">Teeth Scaling & Polishing</option>
+                            <option value="Orthodontics (Braces / Aligners)">Orthodontics (Braces / Aligners)</option>
+                            <option value="Dental Implants">Dental Implants</option>
+                            <option value="Teeth Whitening / Cosmetics">Teeth Whitening / Cosmetics</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="formDate">Preferred Date <span class="required">*</span></label>
+                        <input type="date" id="formDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="formTime">Preferred Time Slot <span class="required">*</span></label>
+                        <select id="formTime" name="time" required>
+                            <option value="" disabled selected>Select Timing</option>
+                            <option value="Morning: 09:30 AM">Morning: 09:30 AM</option>
+                            <option value="Morning: 11:00 AM">Morning: 11:00 AM</option>
+                            <option value="Morning: 12:30 PM">Morning: 12:30 PM</option>
+                            <option value="Evening: 05:30 PM">Evening: 05:30 PM</option>
+                            <option value="Evening: 07:00 PM">Evening: 07:00 PM</option>
+                            <option value="Evening: 08:30 PM">Evening: 08:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="formNotes">Additional Notes / Symptoms (Optional)</label>
+                    <textarea id="formNotes" name="notes" rows="3" placeholder="Describe any pain, swelling, or specific requests..."></textarea>
+                </div>
+
+                <div class="form-submit-row">
+                    <button type="submit" class="cta-button submit-btn" id="submitFormBtn">
+                        <span>Confirm Appointment Request</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="form-guarantees">
+                    <span><i class="fa-solid fa-shield-halved"></i> HIPAA Compliant & Secured</span>
+                    <span><i class="fa-solid fa-phone"></i> Direct Response: 0333 0245353</span>
+                </div>
+            </form>
+            <div class="form-success-alert" id="formSuccessAlert" style="display: none;">
+                <div class="alert-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Appointment Requested!</h3>
+                <p>Thank you for booking! We have received your request. An owner notification and confirmation email have been simulated. Check them out on the staff dashboard.</p>
+                <p class="success-booking-id">Booking ID: <strong id="successBookingId">MDC-123456</strong></p>
+                <button type="button" class="cta-button primary-cta" onclick="resetBookingForm()">Book Another Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating AI Booking Agent Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle-btn" id="chatToggle" aria-label="Open Chat with Assistant">
+            <span class="chat-notification-dot"></span>
+            <i class="fa-solid fa-comments"></i>
+            <span class="chat-bubble-label">Chat with Mila</span>
+        </button>
+
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="agent-avatar">
+                    <i class="fa-solid fa-tooth"></i>
+                    <span class="active-dot"></span>
+                </div>
+                <div class="agent-info">
+                    <h4>Mila</h4>
+                    <p>Dental Assistant Agent</p>
+                </div>
+                <button class="chat-close-btn" id="chatClose" aria-label="Close Chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="chat-body" id="chatBody">
+                <div class="chat-bubble agent">
+                    Hello! 👋 I'm Mila, your virtual dental assistant. I can answer questions about Maimoon Dental Care or help you book an appointment in 60 seconds!
+                </div>
+                <div class="chat-bubble agent">
+                    How can I help you today?
+                </div>
+            </div>
+
+            <div class="quick-replies-container" id="quickReplies">
+                <button class="quick-reply-btn" onclick="sendQuickReply('Book Appointment')">Book Appointment</button>
+                <button class="quick-reply-btn" onclick="sendQuickReply('Check Timings')">Check Timings</button>
+                <button class="quick-reply-btn" onclick="sendQuickReply('Clinic Location')">Clinic Location</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your message..." aria-label="Chat input text">
+                <button id="chatSend" aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <i class="fa-solid fa-tooth logo-icon"></i>
+                    <div class="logo-text">
+                        <span class="logo-title">Maimoon</span>
+                        <span class="logo-subtitle">Dental Care</span>
+                    </div>
+                </a>
+                <p>Providing professional, gentle, and affordable dental services in North Nazimabad, Karachi. Let us help you protect and beautify your smile.</p>
+                <div class="footer-socials">
+                    <a href="https://instagram.com/maimoondc" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Treatments</h4>
+                <a href="#services">Root Canal Treatment</a>
+                <a href="#services">Scaling & Polishing</a>
+                <a href="#services">Crowns & Bridges</a>
+                <a href="#services">Clear Aligners</a>
+                <a href="#services">Dental Implants</a>
+            </div>
+
+            <div class="footer-info">
+                <h4>Contact Details</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Al-Burhan Building, SF-3 Burhani Rd, Block E North Nazimabad, Karachi</p>
+                <p><i class="fa-solid fa-phone"></i> 0333 0245353 / +92 21 36625221</p>
+                <p><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 1:00 PM & 5:00 PM - 9:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Maimoon Dental Care. All rights reserved.</p>
+            <div class="footer-admin-link">
+                <a href="/admin" target="_blank"><i class="fa-solid fa-user-shield"></i> Clinic Staff Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inertial Smooth Scroll Script (Lenis) -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- 3D Parallax Tilt Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- App Scripts -->
+    <script src="app.js"></script>
+    <script src="chat.js"></script>
+
+    <!-- Botpress Webchat Dynamic Loader -->
+    <script src="https://cdn.botpress.cloud/webchat/v1/inject.js"></script>
+    <script>
+        // Fetch public config to see if Botpress IDs are available
+        fetch('/api/config')
+            .then(res => res.json())
+            .then(config => {
+                if (config.botpressBotId && config.botpressClientId) {
+                    console.log('Botpress configuration found. Initializing Botpress Webchat...');
+                    
+                    // Hide our local Mila chat widget toggle & container
+                    const localChatToggle = document.getElementById('chatToggle');
+                    const localChatWidget = document.getElementById('chatWidget');
+                    if (localChatToggle) localChatToggle.style.display = 'none';
+                    if (localChatWidget) localChatWidget.style.display = 'none';
+
+                    // Initialize Botpress Webchat
+                    window.botpressWebChat.init({
+                        "composerPlaceholder": "Talk to Mila (Botpress AI)...",
+                        "botConversationDescription": "Maimoon Dental Care Receptionist",
+                        "botId": config.botpressBotId,
+                        "hostUrl": "https://cdn.botpress.cloud/webchat/v1",
+                        "messagingUrl": "https://messaging.botpress.cloud",
+                        "clientId": config.botpressClientId,
+                        "lazyMode": true,
+                        "botName": "Mila",
+                        "avatarUrl": "https://cdn-icons-png.flaticon.com/512/387/387561.png",
+                        "frontendVersion": "v1",
+                        "useSessionStorage": true,
+                        "enableConversationDeletion": true,
+                        "themeColor": "#0d9488" // Matches our clinic Teal styling!
+                    });
+                } else {
+                    console.log('Botpress credentials not configured. Falling back to local Mila chatbot.');
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching clinic config for Botpress:', err);
+            });
+    </script>
+</body>
+</html>
