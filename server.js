@@ -286,7 +286,7 @@ app.post('/api/admin/clear', (req, res) => {
 // AI Chat Agent API endpoint
 // Emulates a warm, caring, empathetic human dental receptionist
 app.post('/api/chat', async (req, res) => {
-    const { history } = req.body;
+    const { history, sessionBookings } = req.body;
     
     if (!history || !Array.isArray(history)) {
         return res.status(400).json({ error: 'History array is required.' });
@@ -294,19 +294,13 @@ app.post('/api/chat', async (req, res) => {
 
     // Extract any booking that was already made in this conversation history to avoid false availability conflicts
     let alreadyBookedInSession = [];
-    history.forEach(msg => {
-        if (msg.text) {
-            const match = msg.text.match(/\[\[BOOKING_DATA:\s*({.*?})\s*\]\]/s);
-            if (match) {
-                try {
-                    const data = JSON.parse(match[1]);
-                    if (data.date && data.time) {
-                        alreadyBookedInSession.push(`${data.date} at ${data.time}`);
-                    }
-                } catch (e) {}
+    if (sessionBookings && Array.isArray(sessionBookings)) {
+        sessionBookings.forEach(appt => {
+            if (appt.date && appt.time) {
+                alreadyBookedInSession.push(`${appt.date} at ${appt.time}`);
             }
-        }
-    });
+        });
+    }
 
     // Load active appointments to check calendar occupancy
     const appointments = getAppointments();

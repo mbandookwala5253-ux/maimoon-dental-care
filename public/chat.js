@@ -12,6 +12,7 @@ const quickReplies = document.getElementById('quickReplies');
 let chatHistory = [
     { sender: 'agent', text: "Hi there! 😊 I'm Mila from Maimoon Dental Care. Hope you are having a wonderful day!\n\nHow can I help you today? Are you experiencing any tooth pain, or just looking to schedule a checkup?" }
 ];
+let sessionBookings = [];
 
 // Open / Close Chat Panel
 if (chatToggle && chatWidget) {
@@ -147,7 +148,10 @@ async function sendMessage(text) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ history: chatHistory })
+            body: JSON.stringify({ 
+                history: chatHistory,
+                sessionBookings: sessionBookings
+            })
         });
 
         const result = await response.json();
@@ -159,7 +163,10 @@ async function sendMessage(text) {
 
         // If backend returned booking details, finalize booking
         if (result.bookingDetails) {
-            await submitBookingToServer(result.bookingDetails);
+            const success = await submitBookingToServer(result.bookingDetails);
+            if (success) {
+                sessionBookings.push(result.bookingDetails);
+            }
         }
 
         // Render Quick Replies
