@@ -18,13 +18,48 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-// Unified email helper: uses Brevo HTTP API (Render friendly) or falls back to Gmail SMTP
+// Unified email helper: uses Resend HTTP API, Brevo HTTP API, Brevo SMTP Relay, or Gmail SMTP fallback
 async function sendEmail(to, subject, htmlBody) {
+    const resendKey = process.env.RESEND_API_KEY;
     const brevoKey = process.env.BREVO_API_KEY;
     const emailUser = process.env.EMAIL_USER || 'mbandookwala5253@gmail.com';
 
-    if (brevoKey) {
-        // Send via Brevo Transactional Email REST API
+    if (resendKey && resendKey.startsWith('re_')) {
+        // Send via Resend Transactional Email REST API
+        try {
+            const response = await fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${resendKey}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    from: 'Maimoon Dental Care <onboarding@resend.dev>',
+                    to: to,
+                    subject: subject,
+                    html: htmlBody
+                })
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                // If it's a sandbox restriction error (trying to send to a real patient instead of own verified email)
+                // log it but don't crash, instead try to forward to the owner
+                if (response.status === 403 && to !== emailUser) {
+                    console.warn(`[Resend Sandbox Warning] Cannot send directly to ${to} (sandbox restricted). Redirecting copy to owner.`);
+                    return await sendEmail(emailUser, `[Patient Copy Alert] ${subject}`, htmlBody);
+                }
+                throw new Error(`Resend HTTP error: ${response.status} - ${errText}`);
+            }
+
+            const result = await response.json();
+            return { success: true, type: 'Resend API', response: `Message ID: ${result.id || 'Success'}` };
+        } catch (error) {
+            console.error('[Resend API Error] Dispatch failed:', error.message);
+            throw error;
+        }
+    } else if (brevoKey && brevoKey.startsWith('xkeysib-')) {
+        // Send via Brevo Transactional Email REST API (V3 API key)
         try {
             const response = await fetch('https://api.brevo.com/v3/smtp/email', {
                 method: 'POST',
@@ -47,13 +82,40 @@ async function sendEmail(to, subject, htmlBody) {
             }
 
             const result = await response.json();
-            return { success: true, type: 'Brevo API', response: `Message ID: ${result.messageId || 'Success'}` };
+            return { success: true, type: 'Brevo REST API', response: `Message ID: ${result.messageId || 'Success'}` };
         } catch (error) {
             console.error('[Brevo API Error] Dispatch failed:', error.message);
             throw error;
         }
+    } else if (brevoKey && brevoKey.startsWith('xsmtpsib-')) {
+        // Send via Brevo SMTP Relay on Port 2525 (Bypasses Render blocks)
+        return new Promise((resolve, reject) => {
+            const brevoTransporter = nodemailer.createTransport({
+                host: 'smtp-relay.brevo.com',
+                port: 2525, // Bypasses Render port blocks (25, 465, 587)
+                auth: {
+                    user: emailUser,
+                    pass: brevoKey
+                }
+            });
+
+            const mailOptions = {
+                from: `"Maimoon Dental Care" <${emailUser}>`,
+                to: to,
+                subject: subject,
+                html: htmlBody
+            };
+
+            brevoTransporter.sendMail(mailOptions, (err, info) => {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve({ success: true, type: 'Brevo SMTP Relay (Port 2525)', response: info.response });
+                }
+            });
+        });
     } else if (process.env.EMAIL_PASS) {
-        // Fallback to local Nodemailer SMTP
+        // Fallback to local Gmail SMTP
         return new Promise((resolve, reject) => {
             const mailOptions = {
                 from: `"Maimoon Dental Care" <${emailUser}>`,
@@ -66,12 +128,12 @@ async function sendEmail(to, subject, htmlBody) {
                 if (err) {
                     reject(err);
                 } else {
-                    resolve({ success: true, type: 'SMTP Fallback', response: info.response });
+                    resolve({ success: true, type: 'Gmail SMTP Fallback', response: info.response });
                 }
             });
         });
     } else {
-        throw new Error('No email credentials configured (configure BREVO_API_KEY or EMAIL_PASS)');
+        throw new Error('No email credentials configured (configure RESEND_API_KEY, BREVO_API_KEY or EMAIL_PASS)');
     }
 }
 
