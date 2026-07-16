@@ -292,9 +292,28 @@ app.post('/api/chat', async (req, res) => {
         return res.status(400).json({ error: 'History array is required.' });
     }
 
+    // Extract any booking that was already made in this conversation history to avoid false availability conflicts
+    let alreadyBookedInSession = [];
+    history.forEach(msg => {
+        if (msg.text) {
+            const match = msg.text.match(/\[\[BOOKING_DATA:\s*({.*?})\s*\]\]/s);
+            if (match) {
+                try {
+                    const data = JSON.parse(match[1]);
+                    if (data.date && data.time) {
+                        alreadyBookedInSession.push(`${data.date} at ${data.time}`);
+                    }
+                } catch (e) {}
+            }
+        }
+    });
+
     // Load active appointments to check calendar occupancy
     const appointments = getAppointments();
-    const bookedSlotsList = appointments.map(appt => `${appt.date} at ${appt.time}`).join(' | ');
+    const bookedSlotsList = appointments
+        .map(appt => `${appt.date} at ${appt.time}`)
+        .filter(slot => !alreadyBookedInSession.includes(slot))
+        .join(' | ');
 
     // 1. If Groq API is configured, use it as the primary high-quota live AI brain!
     if (process.env.GROQ_API_KEY) {
