@@ -18,6 +18,63 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+// Unified email helper: uses Brevo HTTP API (Render friendly) or falls back to Gmail SMTP
+async function sendEmail(to, subject, htmlBody) {
+    const brevoKey = process.env.BREVO_API_KEY;
+    const emailUser = process.env.EMAIL_USER || 'mbandookwala5253@gmail.com';
+
+    if (brevoKey) {
+        // Send via Brevo Transactional Email REST API
+        try {
+            const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+                method: 'POST',
+                headers: {
+                    'api-key': brevoKey,
+                    'content-type': 'application/json',
+                    'accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    sender: { name: 'Maimoon Dental Care', email: emailUser },
+                    to: [{ email: to }],
+                    subject: subject,
+                    htmlContent: htmlBody
+                })
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`Brevo HTTP error: ${response.status} - ${errText}`);
+            }
+
+            const result = await response.json();
+            return { success: true, type: 'Brevo API', response: `Message ID: ${result.messageId || 'Success'}` };
+        } catch (error) {
+            console.error('[Brevo API Error] Dispatch failed:', error.message);
+            throw error;
+        }
+    } else if (process.env.EMAIL_PASS) {
+        // Fallback to local Nodemailer SMTP
+        return new Promise((resolve, reject) => {
+            const mailOptions = {
+                from: `"Maimoon Dental Care" <${emailUser}>`,
+                to: to,
+                subject: subject,
+                html: htmlBody
+            };
+
+            transporter.sendMail(mailOptions, (err, info) => {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve({ success: true, type: 'SMTP Fallback', response: info.response });
+                }
+            });
+        });
+    } else {
+        throw new Error('No email credentials configured (configure BREVO_API_KEY or EMAIL_PASS)');
+    }
+}
+
 // Setup Gemini API integration
 const genAI = process.env.GEMINI_API_KEY ? new GoogleGenerativeAI(process.env.GEMINI_API_KEY) : null;
 
@@ -210,53 +267,40 @@ app.post('/api/book', (req, res) => {
     </div>
     `;
 
-    // 2. Transporter configuration check
-    const hasCreds = process.env.EMAIL_PASS && process.env.EMAIL_PASS !== 'your_gmail_app_password_here';
+    // 2. Credentials check
+    const hasCreds = (process.env.BREVO_API_KEY && process.env.BREVO_API_KEY !== '') || 
+                     (process.env.EMAIL_PASS && process.env.EMAIL_PASS !== 'your_gmail_app_password_here');
 
     // 3. Send Real/Simulated Email to Owner
     if (hasCreds) {
-        const ownerMailOptions = {
-            from: `"Maimoon Dental Care" <mbandookwala5253@gmail.com>`,
-            to: 'mbandookwala5253@gmail.com',
-            subject: `[New Booking] ${service} - ${name} (${bookingId})`,
-            html: ownerEmailHtml
-        };
-
-        transporter.sendMail(ownerMailOptions, (err, info) => {
-            if (err) {
-                console.error('[SMTP Error] Failed to send real email to owner:', err.message);
-                logSimulatedEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml, 'owner', `Failed: ${err.message}`);
-            } else {
-                console.log('[SMTP Success] Real email sent to owner:', info.response);
+        sendEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml)
+            .then(result => {
+                console.log(`[Email Success] Owner email sent via ${result.type}:`, result.response);
                 logSimulatedEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml, 'owner', 'Sent successfully');
-            }
-        });
+            })
+            .catch(err => {
+                console.error('[Email Error] Failed to send email to owner:', err.message);
+                logSimulatedEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml, 'owner', `Failed: ${err.message}`);
+            });
     } else {
-        console.log('[SMTP Warning] Real email to owner skipped (pass empty in .env).');
-        logSimulatedEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml, 'owner', 'Simulated (configure .env for real SMTP)');
+        console.log('[Email Warning] Real email to owner skipped (credentials missing).');
+        logSimulatedEmail('mbandookwala5253@gmail.com', `[New Booking] ${service} - ${name} (${bookingId})`, ownerEmailHtml, 'owner', 'Simulated (configure credentials for real send)');
     }
 
     // 4. Send Real/Simulated Email to Customer
     if (hasCreds) {
-        const customerMailOptions = {
-            from: `"Maimoon Dental Care" <mbandookwala5253@gmail.com>`,
-            to: email,
-            subject: `Appointment Request Received - Maimoon Dental Care (${bookingId})`,
-            html: customerEmailHtml
-        };
-
-        transporter.sendMail(customerMailOptions, (err, info) => {
-            if (err) {
-                console.error('[SMTP Error] Failed to send real email to customer:', err.message);
-                logSimulatedEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml, 'customer', `Failed: ${err.message}`);
-            } else {
-                console.log('[SMTP Success] Real email sent to customer:', info.response);
+        sendEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml)
+            .then(result => {
+                console.log(`[Email Success] Customer email sent via ${result.type}:`, result.response);
                 logSimulatedEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml, 'customer', 'Sent successfully');
-            }
-        });
+            })
+            .catch(err => {
+                console.error('[Email Error] Failed to send email to customer:', err.message);
+                logSimulatedEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml, 'customer', `Failed: ${err.message}`);
+            });
     } else {
-        console.log('[SMTP Warning] Real email to customer skipped (pass empty in .env).');
-        logSimulatedEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml, 'customer', 'Simulated (configure .env for real SMTP)');
+        console.log('[Email Warning] Real email to customer skipped (credentials missing).');
+        logSimulatedEmail(email, `Appointment Request Received - Maimoon Dental Care (${bookingId})`, customerEmailHtml, 'customer', 'Simulated (configure credentials for real send)');
     }
 
     res.json({ success: true, bookingId, message: 'Appointment successfully booked!' });
